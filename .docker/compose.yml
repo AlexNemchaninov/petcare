@@ -1,0 +1,41 @@
+services:
+  back:
+    container_name: petcare_back
+    command: "run"
+    build:
+      context: ..
+      dockerfile: ./.docker/back/Dockerfile
+    restart: unless-stopped
+    networks: [ "petcare" ]
+    hostname: back
+    ports: [ "8000:8000" ]
+    env_file: ./back/.env
+    volumes:
+      - ..:/application/src/
+
+  pg:
+    image: postgres:16
+    container_name: petcare_pg
+    networks: [ "petcare" ]
+    hostname: pg
+    ports: [ "127.0.0.1:5444:5432" ]
+    environment:
+      - POSTGRES_DB=main
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=pass
+    volumes:
+      - ./pg/schema.sql:/tmp/schema.sql
+      - petcare_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U main" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  petcare_pg:
+    name: petcare_pg
+
+networks:
+  petcare:
+    name: petcare
