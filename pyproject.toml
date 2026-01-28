@@ -4,7 +4,7 @@ package-mode = false
 version = "0.1.0"
 description = ""
 license = "MIT"
-authors = [ "Alex Deus" ]
+authors = []
 
 [tool.poetry.dependencies]
 python = "^3.11"
@@ -34,6 +34,7 @@ drf-extra-fields = "^3.7.0"
 drf-extensions = "^0.8.0"
 drf-dynamic-fields = "^0.4.0"
 drf-yasg = "^1.21.14"
+django-cors-headers = "^4.9.0"
 
 [tool.poetry.group.dev.dependencies]
 pre-commit = "^3.6.0"
